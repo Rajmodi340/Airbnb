@@ -32,7 +32,8 @@ return res.status(201).json(user)
 export const SignIn=async(req,res)=>{
     try{
 const {email,password}=req.body
-let existUser = await User.findOne({email})
+let existUser = await User.findOne({email}).populate("listing","title image1 image2 image3 description rent category city landMark isBooked host ratings")
+
  if(!existUser){
             return res.status(400).json({message:"User is not exist"})
         }
@@ -43,7 +44,7 @@ let existUser = await User.findOne({email})
      let token = await gentoken(existUser._id)
         res.cookie("token", token, {
             httpOnly: true,
-            secure: process.env.NODE_ENVIRONMENT = "production",
+            secure: process.env.NODE_ENVIRONMENT === "production",
             sameSite: "strict",
             maxAge: 7 * 24 * 60 * 60 * 1000
         })

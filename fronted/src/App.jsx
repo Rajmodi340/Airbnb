@@ -9,6 +9,7 @@ import { useContext } from "react"
 import { Navigate } from "react-router-dom"
 import { userDataContext } from "./Context/Usercontext"
 import MyListing from "./pages/Mylisting"
+import ViewCard from "./pages/ViewCard"
 function App() {
  let {userData} = useContext(userDataContext)
 
@@ -22,6 +23,7 @@ function App() {
        <Route path="/listingpage2" element={userData!=null?<ListingPage2></ListingPage2>:<Navigate to={"/"}></Navigate>}></Route>
       <Route path="/listingpage3" element={userData!=null?<ListingPage3></ListingPage3>:<Navigate to={"/"}></Navigate>}></Route>
       <Route path="/mylisting" element={userData!=null?<MyListing></MyListing>:<Navigate to={"/"}></Navigate>}></Route>
+       <Route path="/viewcard" element={userData!=null?<ViewCard></ViewCard>:<Navigate to={"/"}></Navigate>}></Route>
     </Routes>
     </>
   )

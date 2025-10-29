@@ -52,7 +52,17 @@ catch(error){
 console.log(error)
 }
     }
-
+const handleViewCard=async(id)=>{
+  try{
+let result=await axios.get(serverUrl+`/api/list/findlistingbyid/${id}`,{withCredentials:true})
+console.log(result.data)
+setCardDetails(result.data)
+navigate("/viewcard")
+  }
+  catch(error){
+console.log(error)
+  }
+}
     const getListing=async()=>{
       try{
 let result= await axios.get(serverUrl+"/api/list/get",{withCredentials:true})
@@ -64,7 +74,7 @@ setNewListData(result.data)
     }
     useEffect(()=>{
       getListing()
-    },[])
+    },[adding,updating,deleting])
     let value={
  title,setTitle,
         description,setDescription,
@@ -81,12 +91,12 @@ setNewListData(result.data)
         handleAddListing,
         setAdding,adding,
         listingData,setListingData,
-    
+    handleViewCard,
         newListData,setNewListData,
         getListing,
         cardDetails,setCardDetails,
         updating,setUpdating,
-    
+    deleting,setDeleting
     }
   return (
     <div>
